@@ -1,16 +1,14 @@
 import React from 'react'
-import './navbar.css'
+import { NavLink } from 'react-router-dom'
 
 function Navbar() {
   return (
     <div>
-      <nav className='navbar_cls'>
-        <ul>
-          <li>Home</li>
-          <li>About</li>
-          <li>Contact</li>
-        </ul>
-      </nav>
+        <nav>
+            <NavLink className={(e)=>{return e.isActive ? "bg_red": ""}} to='/'><li>Home</li></NavLink>
+            <NavLink className={(e)=>{return e.isActive ? "bg_red": ""}} to='/about'><li>About</li></NavLink>
+            <NavLink className={(e)=>{return e.isActive ? "bg_red": ""}} to='/contact'><li>Contact</li></NavLink>
+        </nav>
     </div>
   )
 }

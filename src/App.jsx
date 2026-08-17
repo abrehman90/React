@@ -1,17 +1,40 @@
 import React from 'react'
 import './App.css'
-import Navbar from './components/navbar'
-import Cards from './components/cards'
+import Navbar from './components/Navbar'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import Home from './pages/Home'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import User from './pages/User'
+import UserList from './pages/UserList'
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <><Navbar/><Home/></>
+  },
+  {
+    path: "/about",
+    element: <><Navbar/><About/></>
+  },
+  {
+    path: "/contact",
+    element: <><Navbar/><Contact/></>
+  },
+  {
+    path: "/contact/:identifer",
+    element: <><Navbar/><User/></>
+  }
+  ,
+  {
+    path: "/user",
+    element: <><Navbar/><UserList/></>
+  }
+])
 
 function App() {
   return (
-    <>
-    <Navbar />
-    {/* <Cards image={'https://v1.tailwindcss.com/img/card-top.jpg'} name={"card1"} role={"Dev"} description={"this is a card "} />
-    <Cards image={'https://v1.tailwindcss.com/img/card-top.jpg'} name={"card2"} description={"this is a card 2"} /> */}
-    {/* <Cards image={'https://v1.tailwindcss.com/img/card-top.jpg'} data={{name:"card3", description: "this is a card 3"}} /> */}
-    <Cards />
-    </>
+    <RouterProvider router={router}/>
   )
 }
 
